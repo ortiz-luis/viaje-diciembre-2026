@@ -50,7 +50,109 @@ tbody tr.country-group th{background:color-mix(in srgb,var(--country-bg,#f3f5f7)
 .country-name{font-size:23px;font-weight:800;vertical-align:middle;letter-spacing:-.3px}
 .country-flag{display:inline-block;width:36px;height:24px;vertical-align:middle;margin-right:11px;border:1px solid #0002;border-radius:3px;box-shadow:0 1px 3px #0001;object-fit:contain;background:transparent;border:0;box-shadow:none}
 .country-group small{display:block;font-size:12px;font-weight:500;margin:5px 0 0 48px;color:#42536a}
-</style></head><body><div class="toolbar"><output id="count" aria-live="polite">350 / 350 opciones</output><button type="button" id="groupCountries" aria-pressed="true" title="Cambiar al ranking general por precio total">💶 Ranking por precio</button><button type="button" id="reset">Restablecer filtros y orden</button></div><main><table aria-label="350 opciones de viaje sin Ryanair, diciembre de 2026, tres adultos"><thead><tr><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="0" aria-pressed="false">Puesto <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="1" aria-pressed="false">Destino <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="2" aria-pressed="false">Fechas (dic.) <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="3" aria-pressed="false">Alojamiento <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="4" aria-pressed="false">Hotel (3P) <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="5" aria-pressed="false">Valoración Google <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="6" aria-pressed="false">Vuelos (3P) <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="7" aria-pressed="false">Ida <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="8" aria-pressed="false">Vuelta <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="9" aria-pressed="false">Total (3P) <span aria-hidden="true">↕</span></button></th></tr><tr class="filters"><th><div class="filter-stack"><label>Hasta puesto<input id="rank" type="number" min="1" max="350" placeholder="350"></label></div></th><th><div class="filter-stack"><label>Ciudad<select id="city"><option value="">Todas</option></select></label><label>País<select id="country"><option value="">Todos</option></select></label></div></th><th><div class="filter-stack"><label>Salida<select id="dateOut"><option value="">Todas</option></select></label><label>Regreso<select id="dateIn"><option value="">Todos</option></select></label><label>Noches<select id="nights"><option value="">Todas</option></select></label></div></th><th><div class="filter-stack"><label>Nombre<input id="hotel" type="search" placeholder="Buscar hotel"></label></div></th><th><div class="filter-stack"><label>Desde (€)<input id="hotelMin" type="number" min="0" placeholder="0"></label><label>Hasta (€)<input id="hotelMax" type="number" min="0" placeholder="Sin límite"></label></div></th><th><div class="filter-stack"><label>Nota mínima<select id="rating"><option value="">Todas</option></select></label></div></th><th><div class="filter-stack"><label>Aerolínea / vendedor<select id="carrier"><option value="">Todos</option></select></label><label>Desde (€)<input id="flightMin" type="number" min="0" placeholder="0"></label><label>Hasta (€)<input id="flightMax" type="number" min="0" placeholder="Sin límite"></label></div></th><th><div class="filter-stack"><label>Aeropuerto París<select id="outAirport"><option value="">Todos</option></select></label><label>Sale desde<input id="outMin" type="time"></label><label>Llega antes de<input id="outMax" type="time"></label></div></th><th><div class="filter-stack"><label>Aeropuerto París<select id="inAirport"><option value="">Todos</option></select></label><label>Sale desde<input id="inMin" type="time"></label><label>Llega antes de<input id="inMax" type="time"></label></div></th><th><div class="filter-stack"><label>Desde (€)<input id="totalMin" type="number" min="0" placeholder="0"></label><label>Hasta (€)<input id="totalMax" type="number" min="0" placeholder="Sin límite"></label></div></th></tr></thead><tbody>
+
+/* Responsive cards; desktop table remains the authoritative source. */
+.mobile-only{display:none}
+#tripDialog{max-width:min(100%,560px);width:100%;max-height:100dvh;border:0;border-radius:16px;padding:0;color:var(--text);background:white;overflow:auto}
+#tripDialog::backdrop{background:#16253999}
+.trip-nav{position:sticky;top:0;background:#fff;z-index:2;padding:12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.trip-nav #closeTrip{margin-right:auto}.trip-nav button,#closeFilters{font:600 16px system-ui;min-height:44px;min-width:44px;border:1px solid #aebed0;border-radius:8px;background:#eef3f8;color:#173451;padding:8px 12px;cursor:pointer}
+.trip-nav output{font-size:16px;white-space:nowrap}.trip-nav button:disabled{opacity:.45}
+#tripDetail{padding:18px 16px 28px;font-size:18px;line-height:1.55;overflow-wrap:anywhere}
+.trip-title{font-size:27px;line-height:1.2;margin:8px 0;display:flex;align-items:center;gap:8px}
+.trip-title img{flex:none}.trip-rank{font-size:16px;font-weight:600;color:#42536a}
+.trip-total{background:#e5f4e7;color:#154c30;border-radius:12px;padding:12px 15px;margin:14px 0;font-size:16px}
+.trip-total strong{display:block;font-size:32px;line-height:1.2}
+.trip-detail-hotel{font-size:20px;font-weight:700}
+.trip-meta{margin:8px 0}
+.trip-costs{border:1px solid #cbd6e1;border-radius:10px;padding:0 12px;margin:16px 0}
+.trip-costs>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.trip-costs>div+div{border-top:1px solid #dfe6ee}
+.trip-costs a{font-weight:700}
+.trip-leg{background:#edf4fc;border-radius:10px;padding:12px;margin:10px 0;font-size:18px}
+.trip-leg strong{display:block;margin-bottom:4px}
+.trip-actions{display:grid;gap:10px;margin-top:18px}
+.trip-actions a{display:block;text-align:center;padding:12px 10px;min-height:48px;background:#173e62;color:white;border-radius:9px;font-weight:700;font-size:17px}
+.trip-actions a.secondary{background:#e8f1fb;color:#123b61;border:1px solid #aec5dd}
+@media(max-width:1000px){
+ body{font-size:17px;line-height:1.5;height:100dvh}
+ .toolbar{padding:9px 12px;gap:8px;display:flex;flex-wrap:wrap}
+ .toolbar output{font-size:17px;width:100%}
+ .toolbar button,.toolbar #groupCountries,.toolbar #reset{font-size:16px;line-height:1.25;min-height:44px;max-width:100%;white-space:normal;margin:0;padding:9px 12px}
+ .toolbar #reset{font-size:16px}
+ main{overflow-y:auto;overflow-x:hidden;min-width:0;max-width:100%}
+ main>table{display:none}
+ .mobile-only{display:block;min-width:0}
+ #mobileTools{padding:12px;background:white;border-bottom:1px solid var(--line)}
+ .mobile-sortbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+ .mobile-sortbar label{font-size:17px;font-weight:700;flex:none}
+ .mobile-sortbar select{flex:1;min-width:0}
+ #mobileTools select,#mobileTools input{font:inherit;font-size:17px;min-height:44px;width:100%;max-width:none;padding:9px 10px;border:1px solid #aebed0;border-radius:8px;background:white;color:#202b39}
+ #mobileFilters{border:1px solid #cbd6e1;border-radius:10px;background:#f4f7fb;padding:0 12px}
+ #mobileFilters summary{font-weight:700;min-height:48px;padding:11px 0;cursor:pointer}
+ #mobileFilterFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:16px 12px;padding:4px 0 12px}
+ #mobileFilterFields fieldset{margin:0;padding:8px;border:1px solid #cbd6e1;border-radius:8px;min-width:0}
+ #mobileFilterFields legend{font-weight:700;font-size:17px}
+ #mobileFilterFields .filter-stack{gap:9px;min-width:0}
+ #mobileFilterFields .filter-stack label{font-size:16px;color:#243449;gap:5px}
+ #closeFilters{width:100%;margin-bottom:12px;background:#173e62;color:white}
+ #mobileList{padding:12px;display:grid;gap:14px}
+ .mobile-country{background:var(--country-bg,#eaf0f6);border-radius:14px;overflow:hidden;border:1px solid #24344915}
+ .mobile-country summary{padding:16px 14px;cursor:pointer;min-height:68px;display:flex;align-items:center;gap:10px;list-style:none}
+ .mobile-country summary::-webkit-details-marker{display:none}
+ .mobile-country summary:after{content:"⌄";font-size:26px;margin-left:auto;line-height:1}
+ .mobile-country[open] summary:after{content:"⌃"}
+ .mobile-country .country-flag{width:38px;height:26px;margin:0;flex:none}
+ .mobile-country .country-name{font-size:23px;line-height:1.2}
+ .mobile-country small{font-size:16px;display:block;margin:4px 0 0;color:#37485d;font-weight:500;line-height:1.35}
+ .mobile-cards{display:grid;gap:9px;padding:0 9px 10px}
+ .mobile-card{background:white;border:1px solid #24344919;border-radius:11px;width:100%;text-align:left;display:grid;gap:5px;padding:14px 12px;color:#202b39;font:inherit;cursor:pointer;min-width:0;overflow-wrap:anywhere;box-shadow:0 1px 2px #0001}
+ .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+ .card-city{font-size:21px;font-weight:800;line-height:1.25;min-width:0}
+ .card-price{font-size:23px;font-weight:800;color:#154c30;white-space:nowrap;background:#e5f4e7;border-radius:8px;padding:4px 8px;line-height:1.25}
+ .card-rank{font-size:16px;color:#42536a}
+ .card-hotel{font-size:17px;font-weight:650;color:#0759a5}
+ .card-meta{font-size:17px;line-height:1.4}
+ .card-more{font-size:16px;color:#123b61;font-weight:700;margin-top:3px}
+ #tripDialog{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+}
+@media(max-width:360px){.card-top{flex-wrap:wrap}.toolbar button{font-size:16px}.trip-title{font-size:24px}}
+@media print{.mobile-only,#tripDialog{display:none!important}main>table{display:table}}
+
+.mobile-country[data-country="FRA"]{--country-bg:#e7f0ff}
+.mobile-country[data-country="REU"]{--country-bg:#f6e8f4}
+.mobile-country[data-country="SUI"]{--country-bg:#e2f5ee}
+.mobile-country[data-country="ITA"]{--country-bg:#fdf2d9}
+.mobile-country[data-country="IRL"]{--country-bg:#e8f0d7}
+.mobile-country[data-country="ESP"]{--country-bg:#ffeadf}
+.mobile-country[data-country="ALE"]{--country-bg:#e9e5fa}
+.mobile-country[data-country="CHE"]{--country-bg:#e0f3f8}
+.mobile-country[data-country="DIN"]{--country-bg:#fbe4e9}
+.mobile-country[data-country="AUT"]{--country-bg:#f1eddb}
+.mobile-country[data-country="POR"]{--country-bg:#e0f4e2}
+.mobile-country[data-country="HUN"]{--country-bg:#fae7d7}
+.mobile-country[data-country="POL"]{--country-bg:#e5eafa}
+.mobile-country[data-country="TUN"]{--country-bg:#fff0c8}
+.mobile-country[data-country="SUE"]{--country-bg:#e5f2fb}
+.mobile-country[data-country="ALB"]{--country-bg:#f8e1e2}
+.mobile-country[data-country="MAR"]{--country-bg:#f0e5d7}
+.mobile-country[data-country="MAL"]{--country-bg:#f2e4fa}
+.mobile-country[data-country="RUM"]{--country-bg:#e0f3ee}
+.mobile-country[data-country="GRE"]{--country-bg:#e4e6f5}
+.mobile-country[data-country="TUR"]{--country-bg:#fce4d6}
+@media(max-width:1000px){
+ #largeText{font:600 16px system-ui;min-height:44px;padding:8px 13px;border:1px solid #aebed0;border-radius:8px;background:#eef3f8;color:#173451;cursor:pointer}
+ #largeText[aria-pressed=true]{background:#243449;color:white}
+ body.large-text{font-size:20px}
+ body.large-text .toolbar output,body.large-text .toolbar button,body.large-text .mobile-sortbar label,body.large-text #largeText,body.large-text #mobileTools input,body.large-text #mobileTools select,body.large-text #mobileFilterFields label,body.large-text #mobileFilterFields legend,body.large-text .card-meta,body.large-text .card-hotel,body.large-text .card-rank,body.large-text .card-more,body.large-text .mobile-country small,body.large-text .trip-nav button,body.large-text .trip-nav output,body.large-text .trip-actions a,body.large-text #closeFilters{font-size:20px}
+ body.large-text .country-name,body.large-text .card-city{font-size:26px}
+ body.large-text .card-price{font-size:27px}
+ body.large-text #tripDetail,body.large-text .trip-leg{font-size:22px}
+ body.large-text .trip-title{font-size:30px}
+ body.large-text .trip-total strong{font-size:36px}
+ body.large-text .card-top,body.large-text .trip-nav{flex-wrap:wrap}
+}
+</style></head><body><div class="toolbar"><output id="count" aria-live="polite">350 / 350 opciones</output><button type="button" id="groupCountries" aria-pressed="true" title="Cambiar al ranking general por precio total">💶 Ranking por precio</button><button type="button" id="budgetToggle">Mostrar todos los precios</button><button type="button" id="reset">Restablecer filtros y orden</button></div><main><section id="mobileTools" class="mobile-only" aria-label="Controles de búsqueda"><div class="mobile-sortbar"><button type="button" id="largeText" aria-pressed="false">A+ Texto grande</button></div><div class="mobile-sortbar"><label for="mobileSort">Orden</label><select id="mobileSort"><option value="group">Países por cercanía</option><option value="0:1">Precio total: menor a mayor</option><option value="0:-1">Precio total: mayor a menor</option><option value="1:1">Destino A–Z</option><option value="1:-1">Destino Z–A</option><option value="2:1">Fecha de salida</option><option value="2:-1">Fecha de salida, inversa</option><option value="3:1">Alojamiento A–Z</option><option value="3:-1">Alojamiento Z–A</option><option value="4:1">Hotel más barato</option><option value="4:-1">Hotel más caro</option><option value="5:-1">Mejor valoración</option><option value="5:1">Menor valoración</option><option value="6:1">Vuelos más baratos</option><option value="6:-1">Vuelos más caros</option><option value="7:1">Ida más temprana</option><option value="7:-1">Ida más tardía</option><option value="8:1">Vuelta más temprana</option><option value="8:-1">Vuelta más tardía</option><option value="9:1">Total ascendente</option><option value="9:-1">Total descendente</option></select></div><details id="mobileFilters"><summary>⚙ Filtros de búsqueda</summary><div id="mobileFilterFields"></div><button id="closeFilters" type="button">Ver resultados</button></details></section><section id="mobileList" class="mobile-only" aria-label="Opciones de viaje"></section><table aria-label="350 opciones de viaje sin Ryanair, diciembre de 2026, tres adultos"><thead><tr><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="0" aria-pressed="false">Puesto <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="1" aria-pressed="false">Destino <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="2" aria-pressed="false">Fechas (dic.) <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="3" aria-pressed="false">Alojamiento <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="4" aria-pressed="false">Hotel (3P) <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="5" aria-pressed="false">Valoración Google <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="6" aria-pressed="false">Vuelos (3P) <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="7" aria-pressed="false">Ida <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="8" aria-pressed="false">Vuelta <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort" type="button" data-col="9" aria-pressed="false">Total (3P) <span aria-hidden="true">↕</span></button></th></tr><tr class="filters"><th><div class="filter-stack"><label>Hasta puesto<input id="rank" type="number" min="1" max="350" placeholder="350"></label></div></th><th><div class="filter-stack"><label>Ciudad<select id="city"><option value="">Todas</option></select></label><label>País<select id="country"><option value="">Todos</option></select></label></div></th><th><div class="filter-stack"><label>Salida<select id="dateOut"><option value="">Todas</option></select></label><label>Regreso<select id="dateIn"><option value="">Todos</option></select></label><label>Noches<select id="nights"><option value="">Todas</option></select></label></div></th><th><div class="filter-stack"><label>Nombre<input id="hotel" type="search" placeholder="Buscar hotel"></label></div></th><th><div class="filter-stack"><label>Desde (€)<input id="hotelMin" type="number" min="0" placeholder="0"></label><label>Hasta (€)<input id="hotelMax" type="number" min="0" placeholder="Sin límite"></label></div></th><th><div class="filter-stack"><label>Nota mínima<select id="rating"><option value="">Todas</option></select></label></div></th><th><div class="filter-stack"><label>Aerolínea / vendedor<select id="carrier"><option value="">Todos</option></select></label><label>Desde (€)<input id="flightMin" type="number" min="0" placeholder="0"></label><label>Hasta (€)<input id="flightMax" type="number" min="0" placeholder="Sin límite"></label></div></th><th><div class="filter-stack"><label>Aeropuerto París<select id="outAirport"><option value="">Todos</option></select></label><label>Sale desde<input id="outMin" type="time"></label><label>Llega antes de<input id="outMax" type="time"></label></div></th><th><div class="filter-stack"><label>Aeropuerto París<select id="inAirport"><option value="">Todos</option></select></label><label>Sale desde<input id="inMin" type="time"></label><label>Llega antes de<input id="inMax" type="time"></label></div></th><th><div class="filter-stack"><label>Desde (€)<input id="totalMin" type="number" min="0" placeholder="0"></label><label>Hasta (€)<input id="totalMax" type="number" min="0" value="999" placeholder="Sin límite"></label></div></th></tr></thead><tbody>
 <tr><td>🏅 1</td><td>📍 Milán (ITA)</td><td>📅 20–22</td><td>🗺️ <a href="https://www.google.com/maps/search/?api=1&amp;query=MEININGER%20Milano%20Lambrate%20Piazza%20Monte%20Titano%2010%2C%2020132%20Mil%C3%A1n%2C%20Italia" target="_blank" rel="noopener noreferrer">MEININGER Milano Lambrate</a></td><td>🛏️ <a href="https://www.booking.com/hotel/it/meininger-milano-lambrate.es.html?ucfs=1&amp;arphpl=1&amp;checkin=2026-12-20&amp;checkout=2026-12-22&amp;group_adults=3&amp;req_adults=3&amp;no_rooms=1&amp;group_children=0&amp;req_children=0&amp;sr_order=price&amp;nflt=review_score%3D80%3Broomfacility%3D38&amp;all_sr_blocks=350395703_117675704_0_0_0_496119&amp;highlighted_blocks=350395703_117675704_0_0_0_496119&amp;matching_block_id=350395703_117675704_0_0_0_496119&amp;sr_pri_blocks=350395703_117675704_0_0_0_496119_17000&amp;from=searchresults" target="_blank" rel="noopener noreferrer">170 €</a></td><td>⭐ 4,3/5</td><td>✈️ <a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpOEgoyMDI2LTEyLTIwIiAKA0NERxIKMjAyNi0xMi0yMBoDTVhQKgJVMjIENDU0NToCRlJqDAgCEggvbS8wNXF0anIMCAISCC9tLzA5NDdsGk4SCjIwMjYtMTItMjIiIAoDTVhQEgoyMDI2LTEyLTIyGgNDREcqAlUyMgQ0NTQyOgJGUmoMCAISCC9tLzA5NDdscgwIAhIIL20vMDVxdGpAAUABQAFIAXABggELCP___________wGYAQE&amp;tfu=CmxDalJJUzFObmVVaFNia2hOTWxWQlZVNTFOa0ZDUnkwdExTMHRMUzB0WldwaVkyc3hNMEZCUVVGQlIzTk9iVzg0VGpReVYydEJFZ1pWTWpRMU5ESWFDd2ltMmdFUUFob0RSVlZTT0J4d3pPMEISAggAIgA&amp;hl=es&amp;curr=EUR" target="_blank" rel="noopener noreferrer">280 €</a> · <a href="https://www.easyjet.com/es/buy/flights?utm_source=google&amp;utm_medium=flight_search&amp;utm_campaign=FR_CDGMXP-MXPCDG" target="_blank" rel="noopener noreferrer">🛒 easyJet</a></td><td>🛫 París-CDG 06:00 → Milán-MXP 07:35</td><td>🛬 Milán-MXP 09:40 → París-CDG 11:20</td><td>💶 <strong>450 €</strong></td></tr>
 <tr><td>🏅 2</td><td>📍 Tirana (ALB)</td><td>📅 17–22</td><td>🗺️ <a href="https://www.google.com/maps/search/?api=1&amp;query=Villa%20Reve%20de%20Tirana%20Rruga%20Deshmoret%20e%20Fekenit%2076%2C%201001%20Tirana%2C%20Albania" target="_blank" rel="noopener noreferrer">Villa Reve de Tirana</a></td><td>🛏️ <a href="https://www.booking.com/hotel/al/tirana-cosy-residence.es.html?checkin=2026-12-17&amp;checkout=2026-12-22&amp;group_adults=3&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=EUR&amp;lang=es#availability" target="_blank" rel="noopener noreferrer">182 €</a></td><td>⭐ 4,8/5</td><td>✈️ <a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpJEgoyMDI2LTEyLTE3IiAKA0JWQRIKMjAyNi0xMi0xNxoDVElBKgJXNDIENTE0MDoCRlJqDAgCEggvbS8wNXF0anIHCAESA1RJQRpJEgoyMDI2LTEyLTIyIiAKA1RJQRIKMjAyNi0xMi0yMhoDQlZBKgJXNDIENTEzOToCRlJqBwgBEgNUSUFyDAgCEggvbS8wNXF0akABQAFAAUgBcAGCAQsI____________AZgBAQ&amp;tfu=CmxDalJJWTA5WGFqWkxUblE0VURCQlFXOW1NVkZDUnkwdExTMHRMUzB0TFhkbVpuSXlOMEZCUVVGQlIzTk9iWEJSU1ROaFpFRkJFZ1pYTkRVeE16a2FDd2ptcGdJUUFob0RSVlZTT0J4dzdzQUMSAggAIgMKATA&amp;hl=es&amp;curr=EUR" target="_blank" rel="noopener noreferrer">348 €</a> · <a href="https://www.wizzair.com/es-es/booking/select-flight/BVA/TIA/2026-12-17/2026-12-22/3/0/0?ref=gfs" target="_blank" rel="noopener noreferrer">🛒 Wizz Air</a></td><td>🛫 París-BVA 10:00 → Tirana-TIA 12:35</td><td>🛬 Tirana-TIA 06:15 → París-BVA 09:15</td><td>💶 <strong>530 €</strong></td></tr>
 <tr><td>🏅 3</td><td>📍 Tirana (ALB)</td><td>📅 20–22</td><td>🗺️ <a href="https://www.google.com/maps/search/?api=1&amp;query=Villa%20Reve%20de%20Tirana%20Rruga%20Deshmoret%20e%20Fekenit%2076%2C%201001%20Tirana%2C%20Albania" target="_blank" rel="noopener noreferrer">Villa Reve de Tirana</a></td><td>🛏️ <a href="https://www.booking.com/hotel/al/tirana-cosy-residence.es.html?checkin=2026-12-20&amp;checkout=2026-12-22&amp;group_adults=3&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=EUR&amp;lang=es#availability" target="_blank" rel="noopener noreferrer">72 €</a></td><td>⭐ 4,8/5</td><td>✈️ <a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpJEgoyMDI2LTEyLTIwIiAKA0JWQRIKMjAyNi0xMi0yMBoDVElBKgJXNDIENTE0MDoCRlJqDAgCEggvbS8wNXF0anIHCAESA1RJQRpJEgoyMDI2LTEyLTIyIiAKA1RJQRIKMjAyNi0xMi0yMhoDQlZBKgJXNDIENTEzOToCRlJqBwgBEgNUSUFyDAgCEggvbS8wNXF0akABQAFAAUgBcAGCAQsI____________AZgBAQ&amp;tfu=CnBDalJJVTFkV09VSjBNREJsUVhOQlNsbHZObEZDUnkwdExTMHRMUzB0TFMxc2JXcDBOa0ZCUVVGQlIzTk9iWEE0VG1wVGVHMUJFZ2hYTkRVeE16a2pNUm9MQ1A2YkF4QUNHZ05GVlZJNEhIQzB3QU09EgIIACIDCgEw&amp;hl=es&amp;curr=EUR" target="_blank" rel="noopener noreferrer">483 €</a> · <a href="https://www.wizzair.com/es-es/booking/select-flight/BVA/TIA/2026-12-20/2026-12-22/3/0/0?ref=gfs" target="_blank" rel="noopener noreferrer">🛒 Wizz Air</a></td><td>🛫 París-BVA 10:00 → Tirana-TIA 12:35</td><td>🛬 Tirana-TIA 06:15 → París-BVA 09:15</td><td>💶 <strong>555 €</strong></td></tr>
@@ -400,7 +502,7 @@ tbody tr.country-group th{background:color-mix(in srgb,var(--country-bg,#f3f5f7)
 <tr><td>🏅 347</td><td>📍 Estambul (TUR)</td><td>📅 19–23</td><td>🗺️ <a href="https://www.google.com/maps/search/?api=1&amp;query=Bond%20Hotel%20%C4%B0stanbul%20Balo%20Sokak%20No%2032%20i%C3%A7kap%C4%B1%20no%201%2C%20Beyoglu%2C%2034435%20Istanbul%2C%20Turkey" target="_blank" rel="noopener noreferrer">Bond Hotel İstanbul</a></td><td>🛏️ <a href="https://www.booking.com/hotel/tr/bond.es.html?checkin=2026-12-19&amp;checkout=2026-12-23&amp;group_adults=3&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=EUR&amp;lang=es#availability" target="_blank" rel="noopener noreferrer">170 €</a></td><td>⭐ 4,7/5</td><td>✈️ <a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpLEgoyMDI2LTEyLTE5IiAKA09SWRIKMjAyNi0xMi0xORoDSVNUKgJUTzIEMzI4OCgAOgJGUmoMCAISCC9tLzA1cXRqcgcIARIDSVNUGksSCjIwMjYtMTItMjMiIAoDSVNUEgoyMDI2LTEyLTIzGgNPUlkqAlRPMgQzMjgxKAA6AkZSagcIARIDSVNUcgwIAhIIL20vMDVxdGpAAUABQAFIAXABggELCP___________wGYAQE&amp;tfu=CmxDalJJWXkxQ2NrMVFNRTF3YTBsQlFqRnNXbWRDUnkwdExTMHRMUzB0ZDJaaWIyNHhORUZCUVVGQlIzTk9NVUpqVDI5NU1WbEJFZ1pVVHpNeU9ERWFDd2lvNEFnUUFob0RSVlZTT0J4dzZjTUoSAggAIgYKATAKATE&amp;hl=es&amp;curr=EUR" target="_blank" rel="noopener noreferrer">1434 €</a> · <a href="https://www.transavia.com/reservar/es-es/buscar-un-vuelo?utm_source=googleflights&amp;utm_medium=metasearch&amp;utm_campaign=ORYISTISTORY" target="_blank" rel="noopener noreferrer">🛒 Transavia</a></td><td>🛫 París-ORY 13:35 → Estambul-IST 19:20</td><td>🛬 Estambul-IST 12:40 → París-ORY 14:30</td><td>💶 <strong>1604 €</strong></td></tr>
 <tr><td>🏅 348</td><td>📍 Malta (MAL)</td><td>📅 17–23</td><td>🗺️ <a href="https://www.google.com/maps/search/?api=1&amp;query=Azur%20Hotel%20by%20ST%20Hotels%2050%20Belvedere%20Street%2C%20GZR%201117%20G%C5%BCira%2C%20Malta" target="_blank" rel="noopener noreferrer">Azur Hotel by ST Hotels</a></td><td>🛏️ <a href="https://www.booking.com/hotel/mt/azur.es.html?checkin=2026-12-17&amp;checkout=2026-12-23&amp;group_adults=3&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=EUR&amp;lang=es#availability" target="_blank" rel="noopener noreferrer">492 €</a></td><td>⭐ 4,3/5</td><td>✈️ <a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpLEgoyMDI2LTEyLTE3IiAKA0NERxIKMjAyNi0xMi0xNxoDTUxBKgJLTTIEMzQ2NygAOgJGUmoMCAISCC9tLzA1cXRqcgcIARIDTUxBGkoSCjIwMjYtMTItMjMiHwoDTUxBEgoyMDI2LTEyLTIzGgNDREcqAktNMgM0NzgoADoCRlJqBwgBEgNNTEFyDAgCEggvbS8wNXF0akABQAFAAUgBcAGCAQsI____________AZgBAQ&amp;tfu=CmxDalJJY21GeVFrczJTRXd6U1RCQllsOXpTRkZDUnkwdExTMHRMWGRpWVdjeU55MXVNVUZCUVVGQlIzTk9NQzA0U205T2JqQkJFZ1ZMVFRRM09Cb0xDSnJyQmhBQ0dnTkZWVkk0SEhENHVBYz0SAggAIgA&amp;hl=es&amp;curr=EUR" target="_blank" rel="noopener noreferrer">1121 €</a> · <a href="https://book-dc.kmmaltairlines.com/deeplink/search?UserLanguage=en&amp;TripType=RoundTrip&amp;classType=Economy&amp;PaxADT=3&amp;PaxCHD=0&amp;PaxINF=0&amp;Origin1=CDG&amp;Destination1=MLA&amp;DepartureDate1=2026-12-17&amp;Origin2=MLA&amp;Destination2=CDG&amp;DepartureDate2=2026-12-23" target="_blank" rel="noopener noreferrer">🛒 KM Malta Airlines</a></td><td>🛫 París-CDG 20:35 → Malta-MLA 23:30</td><td>🛬 Malta-MLA 06:10 → París-CDG 09:10</td><td>💶 <strong>1613 €</strong></td></tr>
 <tr><td>🏅 349</td><td>📍 Estambul (TUR)</td><td>📅 19–22</td><td>🗺️ <a href="https://www.google.com/maps/search/?api=1&amp;query=Bond%20Hotel%20%C4%B0stanbul%20Balo%20Sokak%20No%2032%20i%C3%A7kap%C4%B1%20no%201%2C%20Beyoglu%2C%2034435%20Istanbul%2C%20Turkey" target="_blank" rel="noopener noreferrer">Bond Hotel İstanbul</a></td><td>🛏️ <a href="https://www.booking.com/hotel/tr/bond.es.html?checkin=2026-12-19&amp;checkout=2026-12-22&amp;group_adults=3&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=EUR&amp;lang=es#availability" target="_blank" rel="noopener noreferrer">138 €</a></td><td>⭐ 4,7/5</td><td>✈️ <a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpLEgoyMDI2LTEyLTE5IiAKA09SWRIKMjAyNi0xMi0xORoDSVNUKgJUTzIEMzI4MCgAOgJGUmoMCAISCC9tLzA1cXRqcgcIARIDSVNUGksSCjIwMjYtMTItMjIiIAoDSVNUEgoyMDI2LTEyLTIyGgNPUlkqAlRPMgQzMjgxKAA6AkZSagcIARIDSVNUcgwIAhIIL20vMDVxdGpAAUABQAFIAXABggELCP___________wGYAQE&amp;tfu=CmxDalJJT0ZobVZrcEJiRzgxVEdkQllXbFRZbEZDUnkwdExTMHRkMlpqWm5Bek5DMXVNa0ZCUVVGQlIzTk9lVkkwVGpGdWMwRkJFZ1pVVHpNeU9ERWFDd2k4Z3drUUFob0RSVlZTT0J4dzdPZ0oSAggAIgYKATAKATE&amp;hl=es&amp;curr=EUR" target="_blank" rel="noopener noreferrer">1479 €</a> · <a href="https://www.transavia.com/reservar/es-es/buscar-un-vuelo?utm_source=googleflights&amp;utm_medium=metasearch&amp;utm_campaign=ORYISTISTORY" target="_blank" rel="noopener noreferrer">🛒 Transavia</a></td><td>🛫 París-ORY 07:30 → Estambul-IST 13:15</td><td>🛬 Estambul-IST 13:50 → París-ORY 15:40</td><td>💶 <strong>1617 €</strong></td></tr>
-<tr><td>🏅 350</td><td>📍 Estambul (TUR)</td><td>📅 19–24</td><td>🗺️ <a href="https://www.google.com/maps/search/?api=1&amp;query=Bond%20Hotel%20%C4%B0stanbul%20Balo%20Sokak%20No%2032%20i%C3%A7kap%C4%B1%20no%201%2C%20Beyoglu%2C%2034435%20Istanbul%2C%20Turkey" target="_blank" rel="noopener noreferrer">Bond Hotel İstanbul</a></td><td>🛏️ <a href="https://www.booking.com/hotel/tr/bond.es.html?checkin=2026-12-19&amp;checkout=2026-12-24&amp;group_adults=3&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=EUR&amp;lang=es#availability" target="_blank" rel="noopener noreferrer">213 €</a></td><td>⭐ 4,7/5</td><td>✈️ <a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpLEgoyMDI2LTEyLTE5IiAKA09SWRIKMjAyNi0xMi0xORoDSVNUKgJUTzIEMzI4OCgAOgJGUmoMCAISCC9tLzA1cXRqcgcIARIDSVNUGksSCjIwMjYtMTItMjQiIAoDSVNUEgoyMDI2LTEyLTI0GgNPUlkqAlRPMgQzMjgxKAA6AkZSagcIARIDSVNUcgwIAhIIL20vMDVxdGpAAUABQAFIAXABggELCP___________wGYAQE&amp;tfu=CmxDalJJY1V4Q1NrdEhRazlOZVd0QlkzUm9UWGRDUnkwdExTMHRMUzEzWW5VeE5TMXVNa0ZCUVVGQlIzTk9NVUpuVFMxTlZYZEJFZ1pVVHpNeU9ERWFDd2lvNEFnUUFob0RSVlZTT0J4dzZjTUoSAggAIgMKATA&amp;hl=es&amp;curr=EUR" target="_blank" rel="noopener noreferrer">1434 €</a> · <a href="https://www.transavia.com/reservar/es-es/buscar-un-vuelo?utm_source=googleflights&amp;utm_medium=metasearch&amp;utm_campaign=ORYISTISTORY" target="_blank" rel="noopener noreferrer">🛒 Transavia</a></td><td>🛫 París-ORY 13:35 → Estambul-IST 19:20</td><td>🛬 Estambul-IST 13:40 → París-ORY 15:30</td><td>💶 <strong>1647 €</strong></td></tr></tbody></table></main><script>
+<tr><td>🏅 350</td><td>📍 Estambul (TUR)</td><td>📅 19–24</td><td>🗺️ <a href="https://www.google.com/maps/search/?api=1&amp;query=Bond%20Hotel%20%C4%B0stanbul%20Balo%20Sokak%20No%2032%20i%C3%A7kap%C4%B1%20no%201%2C%20Beyoglu%2C%2034435%20Istanbul%2C%20Turkey" target="_blank" rel="noopener noreferrer">Bond Hotel İstanbul</a></td><td>🛏️ <a href="https://www.booking.com/hotel/tr/bond.es.html?checkin=2026-12-19&amp;checkout=2026-12-24&amp;group_adults=3&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=EUR&amp;lang=es#availability" target="_blank" rel="noopener noreferrer">213 €</a></td><td>⭐ 4,7/5</td><td>✈️ <a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpLEgoyMDI2LTEyLTE5IiAKA09SWRIKMjAyNi0xMi0xORoDSVNUKgJUTzIEMzI4OCgAOgJGUmoMCAISCC9tLzA1cXRqcgcIARIDSVNUGksSCjIwMjYtMTItMjQiIAoDSVNUEgoyMDI2LTEyLTI0GgNPUlkqAlRPMgQzMjgxKAA6AkZSagcIARIDSVNUcgwIAhIIL20vMDVxdGpAAUABQAFIAXABggELCP___________wGYAQE&amp;tfu=CmxDalJJY1V4Q1NrdEhRazlOZVd0QlkzUm9UWGRDUnkwdExTMHRMUzEzWW5VeE5TMXVNa0ZCUVVGQlIzTk9NVUpuVFMxTlZYZEJFZ1pVVHpNeU9ERWFDd2lvNEFnUUFob0RSVlZTT0J4dzZjTUoSAggAIgMKATA&amp;hl=es&amp;curr=EUR" target="_blank" rel="noopener noreferrer">1434 €</a> · <a href="https://www.transavia.com/reservar/es-es/buscar-un-vuelo?utm_source=googleflights&amp;utm_medium=metasearch&amp;utm_campaign=ORYISTISTORY" target="_blank" rel="noopener noreferrer">🛒 Transavia</a></td><td>🛫 París-ORY 13:35 → Estambul-IST 19:20</td><td>🛬 Estambul-IST 13:40 → París-ORY 15:30</td><td>💶 <strong>1647 €</strong></td></tr></tbody></table></main><dialog id="tripDialog" aria-labelledby="tripTitle"><div class="trip-nav"><button type="button" id="closeTrip">← Volver</button><button type="button" id="prevTrip" aria-label="Viaje anterior">‹</button><output id="tripIndex"></output><button type="button" id="nextTrip" aria-label="Viaje siguiente">›</button></div><div id="tripDetail"></div></dialog><script>
 (()=>{"use strict";
 const $=id=>document.getElementById(id);
 const tbody=document.querySelector("tbody");
@@ -425,6 +527,89 @@ fill("dateOut",data.map(x=>x.a),v=>v+" dic.");fill("dateIn",data.map(x=>x.b),v=>
 fill("rating",data.map(x=>x.rating),v=>"≥ "+v.toFixed(1).replace(".",","));
 fill("carrier",data.flatMap(x=>x.carrier));fill("outAirport",data.map(x=>x.out.dep));fill("inAirport",data.map(x=>x.back.arr));
 const inputs=[...document.querySelectorAll(".filters input,.filters select")];
+const mobileQuery=matchMedia("(max-width:1000px)");
+const filterSlots=[...document.querySelectorAll(".filters th")].map((th,i)=>{
+ const stack=th.querySelector(".filter-stack"),field=document.createElement("fieldset"),legend=document.createElement("legend");
+ legend.textContent=["Puesto","Destino","Fechas","Alojamiento","Hotel (3P)","Valoración","Vuelos (3P)","Ida","Vuelta","Total (3P)"][i];
+ field.append(legend);return {th,stack,field};
+});
+let visibleTrips=[],tripPosition=0;
+const countryOpen=new Map();
+const euro=x=>x.toLocaleString("es-ES",{maximumFractionDigits:2})+" €";
+function node(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
+function makeFlag(country){const f=node("img","country-flag");f.alt="";f.src=countryFlags[country];return f}
+function originalLinks(x,i){return [...x.row.cells[i].querySelectorAll("a")]}
+function action(a,label,secondary=false){const link=node("a",secondary?"secondary":"",label);link.href=a.href;link.target="_blank";link.rel="noopener noreferrer";return link}
+function showTrip(index,open=true){
+ if(!visibleTrips.length)return;
+ tripPosition=Math.max(0,Math.min(index,visibleTrips.length-1));
+ const x=visibleTrips[tripPosition],body=$("tripDetail");body.replaceChildren();
+ const rank=node("div","trip-rank","Puesto "+x.rank+" · Ranking general");
+ const title=node("h1","trip-title");title.id="tripTitle";title.append(makeFlag(x.country),node("span","",x.city+", "+countries[x.country]));
+ const total=node("div","trip-total","Total para 3 personas");total.append(node("strong","",euro(x.total)));
+ const hotel=node("div","trip-detail-hotel");const map=originalLinks(x,3)[0];hotel.append(map?action(map,"🗺️ "+x.hotel,true):node("span","",x.hotel));
+ body.append(rank,title,total,hotel,node("p","trip-meta","⭐ "+x.rating.toLocaleString("es-ES",{minimumFractionDigits:1})+"/5 (Google)"),node("p","trip-meta","📅 "+x.a+"–"+x.b+" de diciembre de 2026 · "+x.nights+" noches"));
+ const costs=node("div","trip-costs");
+ for(const [i,label,value] of [[4,"🛏️ Hotel (3P)",x.hotelPrice],[6,"✈️ Vuelos (3P)",x.flight]]){
+  const line=node("div");const a=originalLinks(x,i)[0];line.append(node("span","",label),a?action(a,euro(value),true):node("strong","",euro(value)));costs.append(line);
+ }
+ body.append(costs);
+ for(const [i,label] of [[7,"🛫 Ida"],[8,"🛬 Vuelta"]]){
+  const leg=node("div","trip-leg");leg.append(node("strong","",label),node("span","",x.row.cells[i].textContent.replace(/^🛫\s*|^🛬\s*/u,"")));body.append(leg);
+ }
+ const actions=node("div","trip-actions");
+ const hotelLink=originalLinks(x,4)[0],flightLinks=originalLinks(x,6);
+ if(hotelLink)actions.append(action(hotelLink,"🛏️ Ver alojamiento"));
+ if(flightLinks[0])actions.append(action(flightLinks[0],"✈️ Ver vuelos en Google",true));
+ for(const a of flightLinks.slice(1))actions.append(action(a,"🛒 Comprar · "+a.textContent.replace(/^🛒\s*/u,""),true));
+ if(map)actions.append(action(map,"🗺️ Ver alojamiento en el mapa",true));
+ body.append(actions);
+ $("tripIndex").textContent=(tripPosition+1)+" / "+visibleTrips.length;
+ $("prevTrip").disabled=tripPosition===0;$("nextTrip").disabled=tripPosition===visibleTrips.length-1;
+ const dialog=$("tripDialog");if(open&&!dialog.open)dialog.showModal();dialog.scrollTop=0;
+}
+function makeCard(x){
+ const b=node("button","mobile-card");b.type="button";b.setAttribute("aria-label","Ver detalles de "+x.city+", "+euro(x.total)+", puesto "+x.rank);
+ const top=node("div","card-top");top.append(node("div","card-city",x.city+" ("+x.country+")"),node("div","card-price",euro(x.total)));
+ b.append(top,node("div","card-rank","Puesto "+x.rank+" · Total 3 personas"),node("div","card-hotel",x.hotel),node("div","card-meta","📅 "+x.a+"–"+x.b+" dic. · "+x.nights+" noches"),node("div","card-meta","⭐ "+x.rating.toLocaleString("es-ES",{minimumFractionDigits:1})+"/5"),node("div","card-more","Ver detalles y enlaces ›"));
+ b.addEventListener("click",()=>showTrip(visibleTrips.indexOf(x)));return b;
+}
+function renderMobile(){
+ const list=$("mobileList");list.replaceChildren();
+ $("mobileSort").value=groupCountries?"group":col+":"+dir;
+ if(!mobileQuery.matches)return;
+ if(!visibleTrips.length){list.append(node("p","","Ninguna opción coincide con los filtros."));return}
+ if(!groupCountries){for(const x of visibleTrips)list.append(makeCard(x));return}
+ const groups=new Map();
+ for(const x of visibleTrips){if(!groups.has(x.country))groups.set(x.country,[]);groups.get(x.country).push(x)}
+ let first=true;
+ for(const [country,trips] of groups){
+  const block=node("details","mobile-country");block.dataset.country=country;
+  block.open=countryOpen.has(country)?countryOpen.get(country):first;first=false;
+  const summary=node("summary"),info=node("div");
+  const loc=proximity.get(country);
+  info.append(node("div","country-name",countries[country]),node("small","",(country==="FRA"?"País de salida":"≈ "+Math.round(loc.km/10)*10+" km desde París")+" · "+trips.length+" opciones"));
+  summary.append(makeFlag(country),info);block.append(summary);
+  const cards=node("div","mobile-cards");for(const x of trips)cards.append(makeCard(x));block.append(cards);
+  block.addEventListener("toggle",()=>countryOpen.set(country,block.open));list.append(block);
+ }
+}
+function adaptLayout(){
+ for(const {th,stack,field} of filterSlots){
+  if(mobileQuery.matches){field.append(stack);$("mobileFilterFields").append(field)}
+  else{th.append(stack);field.remove()}
+ }
+ if(!mobileQuery.matches&&$("tripDialog").open)$("tripDialog").close();
+ renderMobile();
+}
+$("largeText").addEventListener("click",()=>{const on=document.body.classList.toggle("large-text");$("largeText").setAttribute("aria-pressed",String(on));$("largeText").textContent=on?"A− Texto normal":"A+ Texto grande"});
+$("closeTrip").addEventListener("click",()=>$("tripDialog").close());
+$("prevTrip").addEventListener("click",()=>showTrip(tripPosition-1,false));
+$("nextTrip").addEventListener("click",()=>showTrip(tripPosition+1,false));
+$("closeFilters").addEventListener("click",()=>{$("mobileFilters").open=false;$("mobileList").scrollIntoView({block:"start"})});
+$("mobileSort").addEventListener("change",()=>{const v=$("mobileSort").value;groupCountries=v==="group";if(!groupCountries)[col,dir]=v.split(":").map(Number);else{col=0;dir=1}render()});
+mobileQuery.addEventListener("change",adaptLayout);
+
 const val=id=>$(id).value;const match=(id,x)=>!val(id)||String(x)===val(id);
 const min=(id,x)=>!val(id)||(Number.isFinite(x)&&x>=Number(val(id)));
 const max=(id,x)=>!val(id)||(Number.isFinite(x)&&x<=Number(val(id)));
@@ -450,7 +635,7 @@ const keys=[x=>x.rank,x=>x.city,x=>x.a*100+x.b,x=>x.hotel,x=>x.hotelPrice,x=>x.r
 const headings=[...document.querySelectorAll(".sort")];
 headings[2].title="Ordenar por fecha de salida, luego regreso";headings[7].title="Ordenar por hora de salida de ida";headings[8].title="Ordenar por hora de salida de vuelta";
 function render(){
- let n=0;
+ let n=0;visibleTrips=[];
  tbody.querySelectorAll(".country-group").forEach(el=>el.remove());
  let previousCountry=null;
  const sorted=[...data].sort(groupCountries?groupCompare:(a,b)=>{let x=keys[col](a),y=keys[col](b);let v=typeof x==="number"?x-y:collator.compare(x,y);return (v||0)*dir||a.rank-b.rank});
@@ -461,7 +646,7 @@ function render(){
  x.row.classList.toggle("country-row",groupCountries);
  if(groupCountries)x.row.dataset.country=x.country;else delete x.row.dataset.country;
  if(show){
- n++;
+ n++;visibleTrips.push(x);
  if(groupCountries&&previousCountry!==x.country){
  const tr=document.createElement("tr");tr.className="country-group";tr.dataset.country=x.country;
  const th=document.createElement("th");th.colSpan=10;th.scope="rowgroup";
@@ -477,7 +662,10 @@ function render(){
  }
  tbody.append(fragment);
  let empty=tbody.querySelector(".empty");if(!empty){empty=document.createElement("tr");empty.className="empty";empty.innerHTML='<td colspan="10">Ninguna opción coincide con los filtros.</td>';tbody.append(empty)}empty.hidden=n!==0;
- $("count").textContent=n+" / "+data.length+" opciones";
+ $("count").textContent=n+" / "+data.length+" opciones"+(val("totalMax")?" · hasta "+val("totalMax")+" €":"");
+ $("budgetToggle").textContent=val("totalMax")?"Mostrar todos los precios":"Limitar a 999 €";
+ $("budgetToggle").title=val("totalMax")?"Quitar únicamente el límite máximo del presupuesto":"Ocultar opciones superiores a 999 €";
+ renderMobile();
  const viewButton=$("groupCountries");
  viewButton.setAttribute("aria-pressed",String(groupCountries));
  viewButton.textContent=groupCountries?"💶 Ranking por precio":"🌍 Países por cercanía";
@@ -487,7 +675,8 @@ function render(){
 $("groupCountries").addEventListener("click",()=>{groupCountries=!groupCountries;col=0;dir=1;render()});
 headings.forEach((b,i)=>b.addEventListener("click",()=>{dir=!groupCountries&&col===i?-dir:(i===5?-1:1);groupCountries=false;col=i;render()}));
 inputs.forEach(el=>{el.addEventListener("input",render);el.addEventListener("change",render)});
-$("reset").addEventListener("click",()=>{inputs.forEach(el=>el.value="");groupCountries=true;col=0;dir=1;render()});
-render();
+$("budgetToggle").addEventListener("click",()=>{$("totalMax").value=val("totalMax")?"":"999";render()});
+$("reset").addEventListener("click",()=>{inputs.forEach(el=>el.value="");$("totalMax").value="999";countryOpen.clear();groupCountries=true;col=0;dir=1;render()});
+adaptLayout();render();
 })();
 </script></body></html>
